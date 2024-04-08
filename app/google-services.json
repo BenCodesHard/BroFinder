@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "877806684498",
+    "project_id": "brofinder-2787d",
+    "storage_bucket": "brofinder-2787d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:877806684498:android:b728fa97c508771dc9d28b",
+        "android_client_info": {
+          "package_name": "com.example.brofinder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyColS4PNmseRSiCsdWPchncPRWBAKANJeo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
