@@ -39,9 +39,16 @@ public class Register extends AppCompatActivity {
                     Toast.makeText(Register.this, "Enter Email", Toast.LENGTH_SHORT).show();
                     return;
                 }
+                if(!email.contains(".com")){
+                    Toast.makeText(Register.this, "Email must be valid", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 if(TextUtils.isEmpty(password)){
                     Toast.makeText(Register.this, "Enter Password", Toast.LENGTH_SHORT).show();
                     return;
+                }
+                if(password.length() < 8){
+                    Toast.makeText(Register.this, "Password must be longer than 8 for more characters", Toast.LENGTH_SHORT).show();
                 }
             }
         });
