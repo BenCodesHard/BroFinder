@@ -75,6 +75,7 @@ public class Register extends AppCompatActivity {
                 }
                 if(password.length() < 8){
                     Toast.makeText(Register.this, "Password must be longer than 8 for more characters", Toast.LENGTH_SHORT).show();
+                    return;
                 }
 
                 mAuth.createUserWithEmailAndPassword(email, password)

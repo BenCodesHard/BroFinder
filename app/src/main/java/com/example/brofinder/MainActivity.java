@@ -92,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
                 userData.put("Age", age);
 
 
-                db.collection("userData").document("testData").set(userData).addOnSuccessListener(new OnSuccessListener<Void>() {
+                db.collection("userData").document(user.getUid()).set(userData).addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void aVoid) {
                                 Toast.makeText(MainActivity.this, "Data success", Toast.LENGTH_SHORT).show();
