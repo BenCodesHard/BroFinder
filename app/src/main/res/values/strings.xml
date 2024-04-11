@@ -12,4 +12,8 @@
     <string name="register">Register</string>
     <string name="hello_user">Hello user!!</string>
     <string name="logout">Logout</string>
+    <string name="name">Name</string>
+    <string name="age">Age</string>
+    <string name="do_you_lift">Do you lift?</string>
+    <string name="submit_data">Submit data</string>
 </resources>
