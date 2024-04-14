@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "77219446362",
+    "project_id": "loginandauthentication-f8cda",
+    "storage_bucket": "loginandauthentication-f8cda.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:77219446362:android:263276d82e0960fa5fa263",
+        "android_client_info": {
+          "package_name": "Bro_Finder.Test"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYHAJ6Ht_8eGhx9duLg0mrd-S4co_mF-I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
