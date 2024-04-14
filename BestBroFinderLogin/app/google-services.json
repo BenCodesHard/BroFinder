@@ -1,0 +1,125 @@
+{
+  "project_info": {
+    "project_number": "722780185430",
+    "firebase_url": "https://brofinder-register-firebase-default-rtdb.firebaseio.com",
+    "project_id": "brofinder-register-firebase",
+    "storage_bucket": "brofinder-register-firebase.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722780185430:android:3d4444cd0dc8fb9cdcecf7",
+        "android_client_info": {
+          "package_name": "com.example.bestbrofinderlogin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsAbXV2CCo3XrmgmIz1Rw9l1ztt2DItOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722780185430:android:68718f08c9e7283bdcecf7",
+        "android_client_info": {
+          "package_name": "com.example.loginpage"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsAbXV2CCo3XrmgmIz1Rw9l1ztt2DItOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722780185430:android:854f4599491c5815dcecf7",
+        "android_client_info": {
+          "package_name": "com.example.loginpagebrofinderben"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsAbXV2CCo3XrmgmIz1Rw9l1ztt2DItOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722780185430:android:43f804a16e435e28dcecf7",
+        "android_client_info": {
+          "package_name": "com.example.loginpagewithfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsAbXV2CCo3XrmgmIz1Rw9l1ztt2DItOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722780185430:android:bdd87f1d47a982a5dcecf7",
+        "android_client_info": {
+          "package_name": "com.example.loginthingywingy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsAbXV2CCo3XrmgmIz1Rw9l1ztt2DItOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722780185430:android:f44a57a1b5d1f653dcecf7",
+        "android_client_info": {
+          "package_name": "com.example.signuploginrealtime"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsAbXV2CCo3XrmgmIz1Rw9l1ztt2DItOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
