@@ -31,6 +31,14 @@ public class Profile extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_profile);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         editFirstName = findViewById(R.id.userFirstName);
         editLastName = findViewById(R.id.userLastName);
@@ -45,19 +53,6 @@ public class Profile extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
-
-
-
-
-
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_profile);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -70,7 +65,12 @@ public class Profile extends AppCompatActivity {
                 schedule = String.valueOf(editSchedule.getText());
                 gender = String.valueOf(editGender.getText());
                 bio = String.valueOf(editBio.getText());;
-                age = Integer.parseInt(String.valueOf(editAge.getText()));
+                try {
+                    age = Integer.parseInt(String.valueOf(editAge.getText()));
+                } catch (NumberFormatException e) {
+                    Toast.makeText(Profile.this, "Enter a valid age", Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
                 if(TextUtils.isEmpty(firstName)){
                     Toast.makeText(Profile.this, "Enter First Name", Toast.LENGTH_SHORT).show();
@@ -94,10 +94,6 @@ public class Profile extends AppCompatActivity {
                 }
                 if(TextUtils.isEmpty(bio)){
                     Toast.makeText(Profile.this, "Enter Bio", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                if(TextUtils.isEmpty(String.valueOf(editAge.getText()))){
-                    Toast.makeText(Profile.this, "Enter Age", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age);
