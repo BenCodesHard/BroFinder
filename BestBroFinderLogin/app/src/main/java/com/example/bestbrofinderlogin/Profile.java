@@ -70,14 +70,19 @@ public class Profile extends AppCompatActivity {
         docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
             @Override
             public void onSuccess(DocumentSnapshot documentSnapshot) {
-                UserInformation userInfo = documentSnapshot.toObject(UserInformation.class);
-                editFirstName.setText(Objects.requireNonNull(userInfo).getFirstName());
-                editLastName.setText(Objects.requireNonNull(userInfo).getLastName());
-                editAge.setText(String.valueOf(Objects.requireNonNull(userInfo).getAge()));
-                editLocation.setText(Objects.requireNonNull(userInfo).getLocation());
-                editBio.setText(Objects.requireNonNull(userInfo).getBio());
-                editSchedule.setText(Objects.requireNonNull(userInfo).getSchedule());
-                editGender.setText(Objects.requireNonNull(userInfo).getGender());
+                if(documentSnapshot.exists()) {
+                    UserInformation userInfo = documentSnapshot.toObject(UserInformation.class);
+                    editFirstName.setText(userInfo.getFirstName());
+                    editLastName.setText(userInfo.getLastName());
+                    editAge.setText(String.valueOf(userInfo.getAge()));
+                    editLocation.setText(userInfo.getLocation());
+                    editBio.setText(userInfo.getBio());
+                    editSchedule.setText(userInfo.getSchedule());
+                    editGender.setText(userInfo.getGender());
+                }
+                else{
+                    Log.d("User Info", "User information doesn't exist in database");
+                }
 
             }
         });

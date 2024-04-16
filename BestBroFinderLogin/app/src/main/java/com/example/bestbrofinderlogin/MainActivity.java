@@ -17,7 +17,8 @@ import com.google.firebase.auth.FirebaseUser;
 public class MainActivity extends AppCompatActivity {
 
     FirebaseAuth auth;
-    Button button;
+    Button buttonProfile;
+    Button buttonLogout;
     TextView textView;
     FirebaseUser user;
 
@@ -32,10 +33,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-       // profileButton.findViewById(R.id.profileButton);
         auth = FirebaseAuth.getInstance();
-        button = findViewById(R.id.logout);
+        buttonProfile = findViewById(R.id.profileButton);
+        buttonLogout = findViewById(R.id.logoutButton);
         textView = findViewById(R.id.user_details);
         user = auth.getCurrentUser();
 
@@ -48,8 +48,8 @@ public class MainActivity extends AppCompatActivity {
             textView.setText(user.getEmail());
         }
 
-        /*
-        button.setOnClickListener(new View.OnClickListener() {
+
+        buttonLogout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), Login.class);
@@ -58,16 +58,15 @@ public class MainActivity extends AppCompatActivity {
                 FirebaseAuth.getInstance().signOut();
             }
         });
-        */
+
 
         // Method for switching to profile screen from login screen.
-        button.setOnClickListener(new View.OnClickListener() {
+        buttonProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), Profile.class);
                 startActivity(intent);
                 finish();
-
             }
         });
 
