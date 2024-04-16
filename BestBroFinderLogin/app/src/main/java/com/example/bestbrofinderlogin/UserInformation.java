@@ -73,6 +73,19 @@ public class UserInformation {
         this.gender = gender;
     }
 
+    @Override
+    public String toString() {
+        return "UserInformation{" +
+                "firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", location='" + location + '\'' +
+                ", schedule='" + schedule + '\'' +
+                ", gender='" + gender + '\'' +
+                ", bio='" + bio + '\'' +
+                ", age=" + age +
+                '}';
+    }
+
     public int getAge() {
         return age;
     }

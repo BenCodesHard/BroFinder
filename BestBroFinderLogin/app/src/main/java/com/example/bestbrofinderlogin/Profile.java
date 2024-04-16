@@ -2,6 +2,7 @@ package com.example.bestbrofinderlogin;
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
@@ -19,7 +20,11 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.Objects;
 
 public class Profile extends AppCompatActivity {
 
@@ -52,6 +57,31 @@ public class Profile extends AppCompatActivity {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
+
+
+        /*
+        This block of code searches the database for the users information
+        The collection path "userProfileInformation" is where the data for all users is stored
+        The document user.getUid() is the path of the users specific information
+        If it finds information in the database for the user already it updates the
+        text boxes in the activity_profile.xml to be the data in the database already
+         */
+        DocumentReference docRef = db.collection("userProfileInformation").document(user.getUid());
+        docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+            @Override
+            public void onSuccess(DocumentSnapshot documentSnapshot) {
+                UserInformation userInfo = documentSnapshot.toObject(UserInformation.class);
+                editFirstName.setText(Objects.requireNonNull(userInfo).getFirstName());
+                editLastName.setText(Objects.requireNonNull(userInfo).getLastName());
+                editAge.setText(String.valueOf(Objects.requireNonNull(userInfo).getAge()));
+                editLocation.setText(Objects.requireNonNull(userInfo).getLocation());
+                editBio.setText(Objects.requireNonNull(userInfo).getBio());
+                editSchedule.setText(Objects.requireNonNull(userInfo).getSchedule());
+                editGender.setText(Objects.requireNonNull(userInfo).getGender());
+
+            }
+        });
+
 
         button.setOnClickListener(new View.OnClickListener() {
             @Override
