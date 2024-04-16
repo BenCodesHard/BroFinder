@@ -45,6 +45,8 @@ public class Profile extends AppCompatActivity {
             return insets;
         });
 
+
+        // Initializing all objects
         editFirstName = findViewById(R.id.userFirstName);
         editLastName = findViewById(R.id.userLastName);
         editLocation = findViewById(R.id.userLocation);
@@ -65,6 +67,12 @@ public class Profile extends AppCompatActivity {
         The document user.getUid() is the path of the users specific information
         If it finds information in the database for the user already it updates the
         text boxes in the activity_profile.xml to be the data in the database already
+         */
+        /*
+            Another note, this is how we call a specific users information
+            DocumentReference docRef = db.collection("userProfileInformation").document(user.getUid());
+            If you would want to grab all users or other users you will have to look in the Firestore
+            documentation to figure that out
          */
         DocumentReference docRef = db.collection("userProfileInformation").document(user.getUid());
         docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
@@ -131,7 +139,18 @@ public class Profile extends AppCompatActivity {
                     Toast.makeText(Profile.this, "Enter Bio", Toast.LENGTH_SHORT).show();
                     return;
                 }
+
+
+                /*
+                This block of code is responsible for uploading information to the database.
+                The information entered is turned into a UserInformation class
+                This class is uploaded to the database and parsed by the server to properly upload it
+                 */
                 UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age);
+
+                // This is the actual server call to upload
+                // "userProfileInformation" is where all user information is stored
+                // "user.getUid()" is where the specific users information is stored
                 db.collection("userProfileInformation").document(user.getUid()).set(userInfo).addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void aVoid) {

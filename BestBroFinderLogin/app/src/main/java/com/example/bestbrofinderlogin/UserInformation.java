@@ -1,5 +1,12 @@
 package com.example.bestbrofinderlogin;
 
+/*
+    This class is responsible for parsing user data for easy access and use
+    I would say don't touch this class without talking to tommy first
+    Firestore as specific requirements for uploading classes and I don't want something to get screwed up.
+    Like you can probably add methods and it would be fine but definitely don't
+    add variables without discussing first.
+ */
 public class UserInformation {
     private String firstName;
     private String lastName;
