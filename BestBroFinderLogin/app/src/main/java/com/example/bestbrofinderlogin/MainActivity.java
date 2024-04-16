@@ -18,7 +18,7 @@ import com.google.firebase.auth.FirebaseUser;
 public class MainActivity extends AppCompatActivity {
 
     FirebaseAuth auth;
-    Button button;
+    Button button, profileButton;
     TextView textView;
     FirebaseUser user;
 
@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
         button = findViewById(R.id.logout);
         textView = findViewById(R.id.user_details);
         user = auth.getCurrentUser();
+        profileButton = findViewById(R.id.profileButton);
         if(user==null){
             Intent intent = new Intent(getApplicationContext(), Login.class);
             startActivity(intent);
@@ -55,5 +56,18 @@ public class MainActivity extends AppCompatActivity {
                 FirebaseAuth.getInstance().signOut();
             }
         });
+
+        // Method for switching to profile screen from login screen.
+        profileButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                System.out.println("HERE");
+                Intent intent = new Intent(getApplicationContext(), Profile.class);
+                startActivity(intent);
+                finish();
+
+            }
+        });
+
     }
 }
