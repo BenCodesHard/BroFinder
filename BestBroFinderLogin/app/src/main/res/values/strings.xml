@@ -15,4 +15,6 @@
     <string name="location">Location</string>
     <string name="age">Age</string>
     <string name="bio">Bio</string>
+    <string name="yes">yes</string>
+    <string name="no">No</string>
 </resources>

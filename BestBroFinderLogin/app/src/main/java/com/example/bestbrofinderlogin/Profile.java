@@ -1,10 +1,12 @@
 package com.example.bestbrofinderlogin;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -46,6 +48,7 @@ public class Profile extends AppCompatActivity {
         });
 
 
+
         // Initializing all objects
         editFirstName = findViewById(R.id.userFirstName);
         editLastName = findViewById(R.id.userLastName);
@@ -60,7 +63,14 @@ public class Profile extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
-
+        ImageView imageView = findViewById(R.id.returnMain);
+        imageView.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        });
         /*
         This block of code searches the database for the users information
         The collection path "userProfileInformation" is where the data for all users is stored
