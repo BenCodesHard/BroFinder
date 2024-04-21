@@ -1,14 +1,20 @@
 package com.example.bestbrofinderlogin;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -33,6 +39,10 @@ public class Profile extends AppCompatActivity {
     Button button;
     FirebaseUser user;
     FirebaseAuth auth;
+
+    Button btnUpload;
+    ImageView imageView;
+    ActivityResultLauncher<Intent> resultLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -167,6 +177,32 @@ public class Profile extends AppCompatActivity {
 
             }
         });
+        btnUpload = findViewById(R.id.btnUpload);
+        imageView =findViewById(R.id.imageView);
+        registerResult();
+        btnUpload.setOnClickListener(view -> pickImage());
+
 
     }
+    private void pickImage(){
+        Intent intent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+        resultLauncher.launch(intent);
+    }
+    private void registerResult(){
+        resultLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                new ActivityResultCallback<ActivityResult>() {
+                    @Override
+                    public void onActivityResult(ActivityResult result) {
+                        try{
+                            Uri imageUri = result.getData().getData();
+                            imageView.setImageURI(imageUri);
+                        }catch(Exception e){
+                            Toast.makeText(Profile.this, "No Image Selected", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+        );
+    }
+
 }
