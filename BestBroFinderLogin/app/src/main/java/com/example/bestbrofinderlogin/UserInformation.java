@@ -14,6 +14,7 @@ public class UserInformation {
     private String schedule;
     private String gender;
     private String bio;
+    private String phoneNumber;
     private int age;
     public UserInformation(){
 
@@ -23,7 +24,7 @@ public class UserInformation {
 
 
 
-    public UserInformation(String firstName, String lastName, String location, String schedule, String gender, String bio, int age) {
+    public UserInformation(String firstName, String lastName, String location, String schedule, String gender, String bio, int age, String phoneNumber) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.location = location;
@@ -31,7 +32,10 @@ public class UserInformation {
         this.gender = gender;
         this.age = age;
         this.bio = bio;
+        this.phoneNumber = phoneNumber;
     }
+    public String getPhoneNumber(){ return phoneNumber; };
+    public void setPhoneNumber(String phoneNumber){ this.phoneNumber = phoneNumber; }
     public String getBio() {
         return bio;
     }
@@ -101,3 +105,4 @@ public class UserInformation {
         this.age = age;
     }
 }
+
