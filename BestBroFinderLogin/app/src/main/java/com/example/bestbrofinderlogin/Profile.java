@@ -1,7 +1,9 @@
 package com.example.bestbrofinderlogin;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -11,6 +13,10 @@ import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -25,16 +31,25 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.OnProgressListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class Profile extends AppCompatActivity {
 
-    TextInputEditText editFirstName, editLastName, editLocation, editAge, editSchedule, editGender, editBio;
+    TextInputEditText editFirstName, editLastName, editLocation, editAge, editSchedule, editGender, editBio, editPhoneNumber;
     ProgressBar progressBar;
+    ImageView userImage;
     Button button;
     FirebaseUser user;
     FirebaseAuth auth;
+
+    StorageReference storageReference;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,9 +62,8 @@ public class Profile extends AppCompatActivity {
             return insets;
         });
 
-
-
         // Initializing all objects
+        userImage = findViewById(R.id.userImage);
         editFirstName = findViewById(R.id.userFirstName);
         editLastName = findViewById(R.id.userLastName);
         editLocation = findViewById(R.id.userLocation);
@@ -57,20 +71,30 @@ public class Profile extends AppCompatActivity {
         editSchedule = findViewById(R.id.userSchedule);
         editGender = findViewById(R.id.userGender);
         editBio = findViewById(R.id.userBio);
+        editPhoneNumber = findViewById(R.id.userPhoneNumber);
         progressBar = findViewById(R.id.progressBarProfile);
         button = findViewById(R.id.btn_submitProfile);
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
-        ImageView imageView = findViewById(R.id.returnMain);
-        imageView.setOnClickListener(new View.OnClickListener() {
+
+
+        // Return to swipe page button
+        ImageView returnToSwipe = findViewById(R.id.returnMain);
+        returnToSwipe.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                 startActivity(intent);
                 finish();
             }
         });
+
+
+        /*
+        Block of code responsible for user picking image to upload
+         */
+
         /*
         This block of code searches the database for the users information
         The collection path "userProfileInformation" is where the data for all users is stored
@@ -97,6 +121,7 @@ public class Profile extends AppCompatActivity {
                     editBio.setText(userInfo.getBio());
                     editSchedule.setText(userInfo.getSchedule());
                     editGender.setText(userInfo.getGender());
+                    editPhoneNumber.setText(userInfo.getPhoneNumber());
                 }
                 else{
                     Log.d("User Info", "User information doesn't exist in database");
@@ -110,13 +135,14 @@ public class Profile extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 progressBar.setVisibility(View.VISIBLE);
-                String firstName, lastName, location, schedule, gender, bio;
+                String firstName, lastName, location, schedule, gender, bio, phoneNumber;
                 int age;
                 firstName = String.valueOf(editFirstName.getText());
                 lastName = String.valueOf(editLastName.getText());
                 location = String.valueOf(editLocation.getText());
                 schedule = String.valueOf(editSchedule.getText());
                 gender = String.valueOf(editGender.getText());
+                phoneNumber = String.valueOf(editPhoneNumber.getText());
                 bio = String.valueOf(editBio.getText());;
                 try {
                     age = Integer.parseInt(String.valueOf(editAge.getText()));
@@ -149,6 +175,10 @@ public class Profile extends AppCompatActivity {
                     Toast.makeText(Profile.this, "Enter Bio", Toast.LENGTH_SHORT).show();
                     return;
                 }
+                if(TextUtils.isEmpty(phoneNumber)){
+                    Toast.makeText(Profile.this, "Enter Phone Number", Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
 
                 /*
@@ -156,7 +186,7 @@ public class Profile extends AppCompatActivity {
                 The information entered is turned into a UserInformation class
                 This class is uploaded to the database and parsed by the server to properly upload it
                  */
-                UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age);
+                UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age, phoneNumber);
 
                 // This is the actual server call to upload
                 // "userProfileInformation" is where all user information is stored
@@ -177,6 +207,6 @@ public class Profile extends AppCompatActivity {
 
             }
         });
-
     }
+
 }

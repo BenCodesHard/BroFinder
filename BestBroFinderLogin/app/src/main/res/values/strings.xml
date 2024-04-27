@@ -17,4 +17,7 @@
     <string name="bio">Bio</string>
     <string name="yes">yes</string>
     <string name="no">No</string>
+    <string name="schedule">Schedule</string>
+    <string name="gender">Gender</string>
+    <string name="phone_number">Phone Number</string>
 </resources>
