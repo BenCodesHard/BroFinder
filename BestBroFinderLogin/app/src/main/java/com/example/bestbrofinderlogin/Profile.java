@@ -1,5 +1,6 @@
 package com.example.bestbrofinderlogin;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -47,6 +48,9 @@ public class Profile extends AppCompatActivity {
     Button button;
     FirebaseUser user;
     FirebaseAuth auth;
+    Button btnUpload;
+    ActivityResultLauncher<Intent> resultLauncher;
+
 
     StorageReference storageReference;
 
@@ -207,6 +211,34 @@ public class Profile extends AppCompatActivity {
 
             }
         });
+
+        btnUpload = findViewById(R.id.btnUpload);
+        userImage = findViewById(R.id.userImage);
+        registerResult();
+        btnUpload.setOnClickListener(view -> pickImage());
+
     }
 
+    // User picks an image
+    private void pickImage(){
+        Intent intent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+        resultLauncher.launch(intent);
+    }
+    private void registerResult(){
+        resultLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                new ActivityResultCallback<ActivityResult>() {
+                    @Override
+                    public void onActivityResult(ActivityResult result) {
+                        try{
+                            Uri imageUri =result.getData().getData();
+                            userImage.setImageURI(imageUri);
+                        }
+                        catch(Exception e){
+                            Toast.makeText(Profile.this, "No Image Selected", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+        );
+    }
 }
