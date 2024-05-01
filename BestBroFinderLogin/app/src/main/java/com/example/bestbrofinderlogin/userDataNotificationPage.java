@@ -1,38 +1,38 @@
 package com.example.bestbrofinderlogin;
 
-public class Item {
+public class userDataNotificationPage {
 
-    String name;
-    String email;
-    int image;
+    String age;
+    String phoneNumber;
+    String firstName;
 
-    public Item(String name, String email, int image) {
-        this.name = name;
-        this.email = email;
-        this.image = image;
+    public userDataNotificationPage(String age, String phoneNumber, String firstName) {
+        this.age = age;
+        this.phoneNumber = phoneNumber;
+        this.firstName = firstName;
     }
 
-    public String getName() {
-        return name;
+    public String getAge() {
+        return age;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setAge(String age) {
+        this.age = age;
     }
 
-    public String getEmail() {
-        return email;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
-    public int getImage() {
-        return image;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setImage(int image) {
-        this.image = image;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 }

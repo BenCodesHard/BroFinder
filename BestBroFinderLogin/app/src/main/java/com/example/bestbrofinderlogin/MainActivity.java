@@ -19,6 +19,7 @@ public class MainActivity extends AppCompatActivity {
     FirebaseAuth auth;
     Button buttonProfile;
     Button buttonLogout;
+    Button buttonNotification;
     TextView textView;
     FirebaseUser user;
 
@@ -38,6 +39,7 @@ public class MainActivity extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
         buttonProfile = findViewById(R.id.profileButton);
         buttonLogout = findViewById(R.id.logoutButton);
+        buttonNotification = findViewById(R.id.notificationButton);
         textView = findViewById(R.id.user_details);
         user = auth.getCurrentUser();
 
@@ -67,6 +69,16 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), Profile.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+        // Switching to notification screen
+        buttonNotification.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), notificationPage.class);
                 startActivity(intent);
                 finish();
             }
