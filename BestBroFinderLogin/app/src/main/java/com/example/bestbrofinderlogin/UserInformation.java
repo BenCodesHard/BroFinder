@@ -1,5 +1,7 @@
 package com.example.bestbrofinderlogin;
 
+import java.util.ArrayList;
+
 /*
     This class is responsible for parsing user data for easy access and use
     I would say don't touch this class without talking to tommy first
@@ -15,6 +17,11 @@ public class UserInformation {
     private String gender;
     private String bio;
     private String phoneNumber;
+
+
+
+
+    private ArrayList<String> currentMatches;
     private int age;
     public UserInformation(){
 
@@ -24,7 +31,7 @@ public class UserInformation {
 
 
 
-    public UserInformation(String firstName, String lastName, String location, String schedule, String gender, String bio, int age, String phoneNumber) {
+    public UserInformation(String firstName, String lastName, String location, String schedule, String gender, String bio, int age, String phoneNumber, ArrayList<String> currentMatches) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.location = location;
@@ -33,7 +40,12 @@ public class UserInformation {
         this.age = age;
         this.bio = bio;
         this.phoneNumber = phoneNumber;
+        this.currentMatches = currentMatches;
     }
+    public ArrayList<String> getCurrentMatches() {
+        return currentMatches;
+    }
+    public void addCurrentMatches(String id){currentMatches.add(id);}
     public String getPhoneNumber(){ return phoneNumber; };
     public void setPhoneNumber(String phoneNumber){ this.phoneNumber = phoneNumber; }
     public String getBio() {

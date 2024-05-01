@@ -36,6 +36,7 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 
+import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -186,7 +187,7 @@ public class Profile extends AppCompatActivity {
                 The information entered is turned into a UserInformation class
                 This class is uploaded to the database and parsed by the server to properly upload it
                  */
-                UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age, phoneNumber);
+                UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age, phoneNumber, new ArrayList<String>());
 
                 // This is the actual server call to upload
                 // "userProfileInformation" is where all user information is stored
