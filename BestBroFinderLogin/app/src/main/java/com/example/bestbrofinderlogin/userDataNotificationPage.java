@@ -1,23 +1,12 @@
 package com.example.bestbrofinderlogin;
 
 public class userDataNotificationPage {
-
-    String age;
     String phoneNumber;
     String firstName;
 
-    public userDataNotificationPage(String age, String phoneNumber, String firstName) {
-        this.age = age;
+    public userDataNotificationPage(String phoneNumber, String firstName) {
         this.phoneNumber = phoneNumber;
         this.firstName = firstName;
-    }
-
-    public String getAge() {
-        return age;
-    }
-
-    public void setAge(String age) {
-        this.age = age;
     }
 
     public String getPhoneNumber() {

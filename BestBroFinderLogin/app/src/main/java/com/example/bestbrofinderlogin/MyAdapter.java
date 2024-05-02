@@ -26,11 +26,11 @@ public class MyAdapter extends RecyclerView.Adapter<MyViewHolder> {
         return new MyViewHolder(LayoutInflater.from(context).inflate(R.layout.item_view,parent,false));
     }
 
+    // Updates each individuals first name and phone number in notification screen
     @Override
     public void onBindViewHolder(@NonNull  MyViewHolder holder, int position) {
-        holder.nameView.setText(userDataNotificationPages.get(position).getName());
-        holder.emailView.setText(userDataNotificationPages.get(position).getEmail());
-        holder.imageView.setImageResource(userDataNotificationPages.get(position).getImage());
+        holder.firstName.setText(userDataNotificationPages.get(position).getFirstName());
+        holder.phoneNumber.setText(userDataNotificationPages.get(position).getPhoneNumber());
     }
 
     @Override
