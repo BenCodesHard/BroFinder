@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     FirebaseAuth auth;
     Button buttonProfile;
     Button buttonLogout;
+    Button buttonNotification;
     Button buttonYes;
     Button buttonNo;
     TextView userName;
@@ -59,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
         buttonNo = findViewById(R.id.noButton);
         userName = findViewById(R.id.user_name);
         userBio = findViewById(R.id.user_details);
+        buttonNotification = findViewById(R.id.notificationButton);
         userInfoList = new ArrayList<UserInformation>();
         user = auth.getCurrentUser();
         FirebaseFirestore db = FirebaseFirestore.getInstance();
