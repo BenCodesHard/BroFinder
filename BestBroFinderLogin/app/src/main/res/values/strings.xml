@@ -20,4 +20,5 @@
     <string name="schedule">Schedule</string>
     <string name="gender">Gender</string>
     <string name="phone_number">Phone Number</string>
+    <string name="notfication">Notfication</string>
 </resources>

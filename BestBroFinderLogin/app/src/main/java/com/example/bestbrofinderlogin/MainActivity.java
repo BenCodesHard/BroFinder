@@ -139,6 +139,16 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // Switching to notification screen
+        buttonNotification.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), notificationPage.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+
     }
     void nextUser(){
         if(userInfoList.size()-1 < currentUserIndex){
