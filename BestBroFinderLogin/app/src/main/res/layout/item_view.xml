@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/firstName"
         android:layout_toEndOf="@id/imageview"
-        android:textColor="@color/black"
+        android:textColor="@color/white"
         android:textSize="20dp"
         tools:text="Name"/>
 
@@ -29,7 +29,7 @@
         android:id="@+id/phoneNumber"
         android:layout_toEndOf="@id/imageview"
         android:layout_below="@id/firstName"
-        android:textColor="@color/black"
+        android:textColor="@color/white"
         tools:text="email@email.com"/>
 
     <LinearLayout
