@@ -1,5 +1,6 @@
 package com.example.bestbrofinderlogin;
 import static android.content.ContentValues.TAG;
+import static android.webkit.ConsoleMessage.MessageLevel.LOG;
 
 
 import android.content.Intent;
@@ -18,9 +19,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
@@ -38,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
     TextView userName;
     TextView userBio;
     FirebaseUser user;
+    String userPhoneNumber;
     ArrayList<UserInformation> userInfoList;
 
     FirebaseUser[] otherUsers;
@@ -74,6 +79,21 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         }
+        DocumentReference docRef = db.collection("userProfileInformation").document(user.getUid());
+        docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+            @Override
+            public void onSuccess(DocumentSnapshot documentSnapshot) {
+                if(documentSnapshot.exists()) {
+                    UserInformation userInfo = documentSnapshot.toObject(UserInformation.class);
+                    userPhoneNumber = userInfo.getPhoneNumber();
+                }
+                else{
+                    Log.d("User Info", "User information doesn't exist in database");
+                }
+
+            }
+        });
+
 
         db.collection("userProfileInformation")
                 .get()
@@ -90,9 +110,17 @@ public class MainActivity extends AppCompatActivity {
                             Log.d(TAG, "Error getting documents: ", task.getException());
                         }
                         if(userInfoList.get(currentUserIndex)!=null){
-                            UserInformation firstUser = userInfoList.get(currentUserIndex);
-                            userName.setText(firstUser.getFirstLast());
-                            userBio.setText(firstUser.getBioStuff());
+                            if(userInfoList.get(currentUserIndex).getPhoneNumber().equals(userPhoneNumber)) {
+                                currentUserIndex++;
+                                if (userInfoList.size() - 1 < currentUserIndex) {
+                                    currentUserIndex = 0;
+                                }
+                            }
+                            else {
+                                UserInformation firstUser = userInfoList.get(currentUserIndex);
+                                userName.setText(firstUser.getFirstLast());
+                                userBio.setText(firstUser.getBioStuff());
+                            }
                         }
                         else{
                             userName.setText("NO USERS EXIST?!");
@@ -105,8 +133,6 @@ public class MainActivity extends AppCompatActivity {
         buttonYes.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                currentUserIndex++;
-                
                 nextUser();
             }
         });
@@ -114,7 +140,6 @@ public class MainActivity extends AppCompatActivity {
         buttonNo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                currentUserIndex++;
                 nextUser();
             }
         });
@@ -145,7 +170,19 @@ public class MainActivity extends AppCompatActivity {
 
     }
     void nextUser(){
-        if(userInfoList.size()-1 < currentUserIndex){
+        currentUserIndex++;
+        if (userInfoList.size() - 1 < currentUserIndex) {
+            currentUserIndex = 0;
+        }
+        while (userPhoneNumber.equals(userInfoList.get((currentUserIndex)).getPhoneNumber())) {
+                currentUserIndex++;
+                if (userInfoList.size() - 1 < currentUserIndex) {
+                    currentUserIndex = 0;
+                }
+            }
+
+
+        if (userInfoList.size() - 1 < currentUserIndex) {
             currentUserIndex = 0;
         }
         if(userInfoList.get(currentUserIndex)!=null){
