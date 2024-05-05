@@ -46,6 +46,7 @@ public class Profile extends AppCompatActivity {
     ProgressBar progressBar;
     ImageView userImage;
     Button button;
+    Button buttonLogout;
     FirebaseUser user;
     FirebaseAuth auth;
 
@@ -75,6 +76,7 @@ public class Profile extends AppCompatActivity {
         editPhoneNumber = findViewById(R.id.userPhoneNumber);
         progressBar = findViewById(R.id.progressBarProfile);
         button = findViewById(R.id.btn_submitProfile);
+        buttonLogout = findViewById(R.id.logoutButton);
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
@@ -131,6 +133,15 @@ public class Profile extends AppCompatActivity {
             }
         });
 
+        buttonLogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), Login.class);
+                startActivity(intent);
+                finish();
+                FirebaseAuth.getInstance().signOut();
+            }
+        });
 
         button.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -209,5 +220,6 @@ public class Profile extends AppCompatActivity {
             }
         });
     }
+
 
 }

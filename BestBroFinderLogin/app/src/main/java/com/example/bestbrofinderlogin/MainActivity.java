@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -29,9 +30,9 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     FirebaseAuth auth;
-    Button buttonProfile;
+    ImageView buttonProfile;
     Button buttonLogout;
-    Button buttonNotification;
+    ImageView buttonNotification;
     Button buttonYes;
     Button buttonNo;
     TextView userName;
@@ -55,7 +56,6 @@ public class MainActivity extends AppCompatActivity {
         });
         auth = FirebaseAuth.getInstance();
         buttonProfile = findViewById(R.id.profileButton);
-        buttonLogout = findViewById(R.id.logoutButton);
         buttonYes = findViewById(R.id.yesButton);
         buttonNo = findViewById(R.id.noButton);
         userName = findViewById(R.id.user_name);
@@ -120,15 +120,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
-        buttonLogout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), Login.class);
-                startActivity(intent);
-                finish();
-                FirebaseAuth.getInstance().signOut();
-            }
-        });
+
 
 
         // Method for switching to profile screen from login screen.
