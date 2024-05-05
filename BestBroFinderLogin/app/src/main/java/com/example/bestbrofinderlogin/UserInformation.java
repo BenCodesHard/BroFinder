@@ -109,6 +109,17 @@ public class UserInformation {
                 '}';
     }
 
+    public String getFirstLast(){
+        return firstName + " " + lastName;
+    }
+    public String getBioStuff(){
+        return  "Location: " + location +
+                "\nSchedule: " + schedule +
+                "\nAge: " + age +
+                "\tGender: " + gender +
+                "\nBio: " + bio;
+
+    }
     public int getAge() {
         return age;
     }
