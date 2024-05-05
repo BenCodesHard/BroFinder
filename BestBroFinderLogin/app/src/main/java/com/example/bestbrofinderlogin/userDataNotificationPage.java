@@ -9,6 +9,14 @@ public class userDataNotificationPage {
         this.firstName = firstName;
     }
 
+    @Override
+    public String toString() {
+        return "userDataNotificationPage{" +
+                "phoneNumber='" + phoneNumber + '\'' +
+                ", firstName='" + firstName + '\'' +
+                '}';
+    }
+
     public String getPhoneNumber() {
         return phoneNumber;
     }
