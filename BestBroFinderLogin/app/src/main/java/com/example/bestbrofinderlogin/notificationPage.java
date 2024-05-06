@@ -68,6 +68,8 @@ public class notificationPage extends AppCompatActivity {
                         @Override
                         public void onSuccess(DocumentSnapshot documentSnapshot) {
                             UserInformation matchUser = documentSnapshot.toObject(UserInformation.class);
+                            // matchDisplay is where each matched users information is stored
+                            // MyViewHolder is what is actually displayed on the page and it is displayed for each user in this array
                             userDataNotificationPage matchDisplay = new userDataNotificationPage(matchUser.getPhoneNumber(), matchUser.getFirstName());
 
                             userDisplay.add(matchDisplay);

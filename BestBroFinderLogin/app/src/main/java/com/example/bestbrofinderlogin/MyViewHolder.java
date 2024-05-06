@@ -14,6 +14,7 @@ public class MyViewHolder extends RecyclerView.ViewHolder {
 
     public MyViewHolder(@NonNull View itemView) {
         super(itemView);
+        // Replace userImage with however we can enable user uploaded images
         userImage = itemView.findViewById(R.id.imageview);
         firstName = itemView.findViewById(R.id.firstName);
         phoneNumber = itemView.findViewById(R.id.phoneNumber);
