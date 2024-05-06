@@ -25,11 +25,17 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
+import org.w3c.dom.Document;
+
+import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -44,6 +50,10 @@ public class MainActivity extends AppCompatActivity {
     FirebaseUser user;
     String userPhoneNumber;
     ArrayList<UserInformation> userInfoList;
+    ArrayList<String> userInfoId;
+    ArrayList<DocumentReference> userInfoDocuments;
+    ArrayList<String> currentMatches;
+    DocumentReference currentUser;
 
     FirebaseUser[] otherUsers;
     int currentUserIndex = 0;
@@ -69,6 +79,11 @@ public class MainActivity extends AppCompatActivity {
         userInfoList = new ArrayList<UserInformation>();
         user = auth.getCurrentUser();
         FirebaseFirestore db = FirebaseFirestore.getInstance();
+        currentUser = db.collection("userProfileInformation").document(user.getUid());
+        ArrayList<String> userInfoId = new ArrayList<>();
+        ArrayList<DocumentReference> userInfoDocuments = new ArrayList<>();
+        ArrayList<String> currentMatches = new ArrayList<>();
+
 
         // Start listing users from the beginning, 1000 at a time.]
 
@@ -86,6 +101,11 @@ public class MainActivity extends AppCompatActivity {
                 if(documentSnapshot.exists()) {
                     UserInformation userInfo = documentSnapshot.toObject(UserInformation.class);
                     userPhoneNumber = userInfo.getPhoneNumber();
+                    for(int i = 0; i < userInfo.getCurrentMatches().size(); i++){
+                        if(userInfo.getCurrentMatches().get(i) != null) {
+                            currentMatches.add(userInfo.getCurrentMatches().get(i));
+                        }
+                    }
                 }
                 else{
                     Log.d("User Info", "User information doesn't exist in database");
@@ -103,8 +123,16 @@ public class MainActivity extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             for (QueryDocumentSnapshot document : task.getResult()) {
 
-                                Log.d(TAG, document.getId() + " => " + document.getData());
+                                Log.d("NULL POINTER TEST", document.getId() + " => " + document.getData());
                                 userInfoList.add(document.toObject(UserInformation.class));
+                                String id = document.getId();
+                                if(document.getId() != null) {
+                                    userInfoId.add(id);
+                                }
+                                if(document.getReference() != null){
+                                    userInfoDocuments.add(document.getReference());
+                                }
+
                             }
                         } else {
                             Log.d(TAG, "Error getting documents: ", task.getException());
@@ -131,10 +159,63 @@ public class MainActivity extends AppCompatActivity {
 
 
         buttonYes.setOnClickListener(new View.OnClickListener() {
+            /*
+                This is the entire section of code dealing with users being able to match with each other
+                Only god understands how it works at this point
+             */
             @Override
             public void onClick(View v) {
+
+                db.collection("userMatches")
+                        .get()
+                        .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                            @Override
+                            public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                                if (task.isSuccessful()) {
+                                    boolean alreadyMatched = false;
+                                    // goes through every single document in usermatches
+                                    for (QueryDocumentSnapshot document : task.getResult()) {
+                                        boolean breakHere = false;
+                                        Log.d("TEST FIREBASE", document.getId() + " => " + document.getData().get("currentUser"));
+                                        // testing for if already matched
+                                        for(int i = 0; i < currentMatches.size(); i++){
+                                            if (currentMatches.get(i).equals(userInfoId.get(currentUserIndex))){
+                                                breakHere = true;
+                                                break;
+                                            }
+                                        }
+                                        // if they already matched break out of for loop
+                                        if(breakHere){
+                                            break;
+                                        }
+
+                                        // testing for if other user matched with them
+                                        if(document.getData().get("currentUser").equals(userInfoId.get(currentUserIndex)) && document.getData().get("targetUser").equals(user.getUid())){
+                                            DocumentReference otherUser = userInfoDocuments.get(currentUserIndex);
+                                            otherUser.update("currentMatches", FieldValue.arrayUnion(user.getUid()));
+                                            currentUser.update("currentMatches", FieldValue.arrayUnion(userInfoId.get(currentUserIndex)));
+                                        }
+                                        // testing if current user already matched
+                                        if(document.getData().get("currentUser").equals(user.getUid()) && document.getData().get("targetUser").equals(userInfoId.get(currentUserIndex))){
+                                            alreadyMatched = true;
+                                            break;
+                                        }
+                                    }
+                                    // updating currentMatches
+                                    if(!alreadyMatched) {
+                                        Map<String, String> docData = new HashMap<>();
+                                        docData.put("currentUser", user.getUid());
+                                        docData.put("targetUser", userInfoId.get(currentUserIndex));
+                                        db.collection("userMatches").document(String.valueOf(Math.random())).set(docData);
+                                    }
+                                } else {
+                                    Log.d(TAG, "Error getting documents: ", task.getException());
+                                }
+                            }
+                        });
                 nextUser();
             }
+
         });
 
         buttonNo.setOnClickListener(new View.OnClickListener() {
@@ -143,11 +224,6 @@ public class MainActivity extends AppCompatActivity {
                 nextUser();
             }
         });
-
-
-
-
-
         // Method for switching to profile screen from login screen.
         buttonProfile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -169,6 +245,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
     }
+
+    /*
+        This is the code responsible for updating
+        the swipe page when you click yes or no for the user
+     */
     void nextUser(){
         currentUserIndex++;
         if (userInfoList.size() - 1 < currentUserIndex) {
