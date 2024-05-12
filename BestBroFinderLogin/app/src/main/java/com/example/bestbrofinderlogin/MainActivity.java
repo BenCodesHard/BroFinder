@@ -4,12 +4,15 @@ import static android.webkit.ConsoleMessage.MessageLevel.LOG;
 
 
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -18,7 +21,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.bestbrofinderlogin.databinding.ActivityMainBinding;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
@@ -29,16 +34,21 @@ import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.storage.FileDownloadTask;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import org.w3c.dom.Document;
 
+import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
-
+    ImageView profilePic;
     FirebaseAuth auth;
     ImageView buttonProfile;
     Button buttonLogout;
@@ -54,8 +64,11 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<DocumentReference> userInfoDocuments;
     ArrayList<String> currentMatches;
     DocumentReference currentUser;
-
     FirebaseUser[] otherUsers;
+    FirebaseStorage mainStorage = FirebaseStorage.getInstance();
+    StorageReference storages;
+    ActivityMainBinding bindings;
+    String imageNames;
     int currentUserIndex = 0;
 
     @Override
@@ -69,6 +82,10 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        bindings =ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(bindings.getRoot());
+
         auth = FirebaseAuth.getInstance();
         buttonProfile = findViewById(R.id.profileButton);
         buttonYes = findViewById(R.id.yesButton);
@@ -148,6 +165,27 @@ public class MainActivity extends AppCompatActivity {
                                 UserInformation firstUser = userInfoList.get(currentUserIndex);
                                 userName.setText(firstUser.getFirstLast());
                                 userBio.setText(firstUser.getBioStuff());
+
+                                imageNames = firstUser.getImageRef();
+                                //Retrieves image from database
+                                storages = mainStorage.getReference("Images/"+imageNames);
+                                try {
+                                    File localfile = File.createTempFile("tempFile","");
+                                    storages.getFile(localfile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                                        @Override
+                                        public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                            Bitmap bitmap= BitmapFactory.decodeFile(localfile.getAbsolutePath());
+                                            bindings.profilePic.setImageBitmap(bitmap);
+                                        }
+                                    }).addOnFailureListener(new OnFailureListener() {
+                                        @Override
+                                        public void onFailure(@NonNull Exception e) {
+                                            Toast.makeText(MainActivity.this, "Failed",Toast.LENGTH_SHORT);
+                                        }
+                                    });
+                                } catch (IOException e) {
+                                    throw new RuntimeException(e);
+                                }
                             }
                         }
                         else{
@@ -270,6 +308,27 @@ public class MainActivity extends AppCompatActivity {
             UserInformation firstUser = userInfoList.get(currentUserIndex);
             userName.setText(firstUser.getFirstLast());
             userBio.setText(firstUser.getBioStuff());
+
+            imageNames = firstUser.getImageRef();
+            //Retrieves image from database
+            storages = mainStorage.getReference("Images/"+imageNames);
+            try {
+                File localfile = File.createTempFile("tempFile","");
+                storages.getFile(localfile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                    @Override
+                    public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                        Bitmap bitmap= BitmapFactory.decodeFile(localfile.getAbsolutePath());
+                        bindings.profilePic.setImageBitmap(bitmap);
+                    }
+                }).addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Toast.makeText(MainActivity.this, "Failed",Toast.LENGTH_SHORT);
+                    }
+                });
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
         else{
             userName.setText("NO USERS EXIST?!");

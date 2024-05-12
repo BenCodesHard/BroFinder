@@ -1,6 +1,9 @@
 package com.example.bestbrofinderlogin;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -23,6 +26,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.bestbrofinderlogin.databinding.ActivityMainBinding;
+import com.example.bestbrofinderlogin.databinding.ActivityProfileBinding;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.textfield.TextInputEditText;
@@ -32,13 +37,17 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.OnProgressListener;
+import com.google.firebase.storage.FileDownloadTask;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
+
 
 public class Profile extends AppCompatActivity {
 
@@ -49,8 +58,16 @@ public class Profile extends AppCompatActivity {
     Button buttonLogout;
     FirebaseUser user;
     FirebaseAuth auth;
+    Button btnUpload;
 
     StorageReference storageReference;
+
+    ActivityResultLauncher<Intent> resultLauncher;
+    FirebaseStorage storage =FirebaseStorage.getInstance();
+    StorageReference fileRef;
+    String imageName;
+
+    ActivityProfileBinding binding;
 
 
     @Override
@@ -63,6 +80,11 @@ public class Profile extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        //Image layout that has to be here for text to be displayed in boxes
+        binding = ActivityProfileBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
 
         // Initializing all objects
         userImage = findViewById(R.id.userImage);
@@ -97,6 +119,9 @@ public class Profile extends AppCompatActivity {
         /*
         Block of code responsible for user picking image to upload
          */
+        btnUpload = findViewById(R.id.btnUpload);
+        registerResult();
+        btnUpload.setOnClickListener(view -> pickImage());
 
         /*
         This block of code searches the database for the users information
@@ -125,6 +150,31 @@ public class Profile extends AppCompatActivity {
                     editSchedule.setText(userInfo.getSchedule());
                     editGender.setText(userInfo.getGender());
                     editPhoneNumber.setText(userInfo.getPhoneNumber());
+                    imageName = userInfo.getImageRef().toString();
+
+
+                    //Retrieves image from database
+                    storageReference = FirebaseStorage.getInstance().getReference("Images/"+imageName);
+                    try {
+                        File localfile = File.createTempFile("tempFile","");
+                        storageReference.getFile(localfile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap= BitmapFactory.decodeFile(localfile.getAbsolutePath());
+                                binding.userImage.setImageBitmap(bitmap);
+                            }
+                        }).addOnFailureListener(new OnFailureListener() {
+                            @Override
+                            public void onFailure(@NonNull Exception e) {
+                                Toast.makeText(Profile.this, "Failed",Toast.LENGTH_SHORT);
+                            }
+                        });
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+
+
+
                 }
                 else{
                     Log.d("User Info", "User information doesn't exist in database");
@@ -132,6 +182,7 @@ public class Profile extends AppCompatActivity {
 
             }
         });
+
 
         buttonLogout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -147,7 +198,7 @@ public class Profile extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 progressBar.setVisibility(View.VISIBLE);
-                String firstName, lastName, location, schedule, gender, bio, phoneNumber;
+                String firstName, lastName, location, schedule, gender, bio, phoneNumber,imageRef;
                 int age;
                 firstName = String.valueOf(editFirstName.getText());
                 lastName = String.valueOf(editLastName.getText());
@@ -156,6 +207,7 @@ public class Profile extends AppCompatActivity {
                 gender = String.valueOf(editGender.getText());
                 phoneNumber = String.valueOf(editPhoneNumber.getText());
                 bio = String.valueOf(editBio.getText());;
+                imageRef = imageName;
                 try {
                     age = Integer.parseInt(String.valueOf(editAge.getText()));
                 } catch (NumberFormatException e) {
@@ -198,7 +250,7 @@ public class Profile extends AppCompatActivity {
                 The information entered is turned into a UserInformation class
                 This class is uploaded to the database and parsed by the server to properly upload it
                  */
-                UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age, phoneNumber, new ArrayList<String>());
+                UserInformation userInfo = new UserInformation(firstName,lastName, location, schedule, gender, bio, age, phoneNumber, new ArrayList<String>(), imageRef);
 
                 // This is the actual server call to upload
                 // "userProfileInformation" is where all user information is stored
@@ -221,5 +273,40 @@ public class Profile extends AppCompatActivity {
         });
     }
 
+    // User picks an image
+    private void pickImage(){
+        Intent intent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+        resultLauncher.launch(intent);
+    }
+
+    private void registerResult(){
+        resultLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                new ActivityResultCallback<ActivityResult>() {
+                    @Override
+                    public void onActivityResult(ActivityResult result) {
+                        try{
+                            Uri imageUri =result.getData().getData();
+                            userImage.setImageURI(imageUri);
+                            imageName = UUID.randomUUID().toString();
+
+                            // Set the imageRef to the generated image name
+
+
+                            // Upload the image to Firebase Storage
+                            storageReference = storage.getReference().child("Images");
+                            fileRef = storageReference.child(imageName);
+                            UploadTask uploadTask = fileRef.putFile(imageUri);
+
+
+
+                        }
+                        catch(Exception e){
+                            Toast.makeText(Profile.this, "No Image Selected", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+        );
+    }
 
 }

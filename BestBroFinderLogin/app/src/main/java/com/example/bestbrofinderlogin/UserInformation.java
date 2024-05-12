@@ -23,6 +23,7 @@ public class UserInformation {
 
     private ArrayList<String> currentMatches;
     private int age;
+    private String imageRef;
     public UserInformation(){
 
     }
@@ -31,7 +32,7 @@ public class UserInformation {
 
 
 
-    public UserInformation(String firstName, String lastName, String location, String schedule, String gender, String bio, int age, String phoneNumber, ArrayList<String> currentMatches) {
+    public UserInformation(String firstName, String lastName, String location, String schedule, String gender, String bio, int age, String phoneNumber, ArrayList<String> currentMatches, String imageRef) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.location = location;
@@ -41,6 +42,7 @@ public class UserInformation {
         this.bio = bio;
         this.phoneNumber = phoneNumber;
         this.currentMatches = currentMatches;
+        this.imageRef = imageRef;
     }
     public ArrayList<String> getCurrentMatches() {
         return currentMatches;
@@ -105,7 +107,8 @@ public class UserInformation {
                 ", schedule='" + schedule + '\'' +
                 ", gender='" + gender + '\'' +
                 ", bio='" + bio + '\'' +
-                ", age=" + age +
+                ", age=" + age + '\''+
+                ", imageRef"+ imageRef+
                 '}';
     }
 
@@ -126,6 +129,13 @@ public class UserInformation {
 
     public void setAge(int age) {
         this.age = age;
+    }
+    public String getImageRef() {
+        return imageRef;
+    }
+
+    public void setImageRef(String imageRef) {
+        this.imageRef = imageRef;
     }
 }
 
