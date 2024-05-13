@@ -48,7 +48,8 @@ public class UserInformation {
         return currentMatches;
     }
     public void addCurrentMatches(String id){currentMatches.add(id);}
-    public String getPhoneNumber(){ return phoneNumber; };
+    public String getPhoneNumber(){ return phoneNumber; }
+
     public void setPhoneNumber(String phoneNumber){ this.phoneNumber = phoneNumber; }
     public String getBio() {
         return bio;

@@ -150,7 +150,8 @@ public class Profile extends AppCompatActivity {
                     editSchedule.setText(userInfo.getSchedule());
                     editGender.setText(userInfo.getGender());
                     editPhoneNumber.setText(userInfo.getPhoneNumber());
-                    imageName = userInfo.getImageRef().toString();
+                    if(userInfo.getImageRef()!=null)
+                        imageName = userInfo.getImageRef();
 
 
                     //Retrieves image from database
@@ -206,7 +207,7 @@ public class Profile extends AppCompatActivity {
                 schedule = String.valueOf(editSchedule.getText());
                 gender = String.valueOf(editGender.getText());
                 phoneNumber = String.valueOf(editPhoneNumber.getText());
-                bio = String.valueOf(editBio.getText());;
+                bio = String.valueOf(editBio.getText());
                 imageRef = imageName;
                 try {
                     age = Integer.parseInt(String.valueOf(editAge.getText()));
