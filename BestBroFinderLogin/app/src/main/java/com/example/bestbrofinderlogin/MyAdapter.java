@@ -64,7 +64,7 @@ public class MyAdapter extends RecyclerView.Adapter<MyViewHolder> {
             throw new RuntimeException(e);
         }
 
-        Picasso.get().load(userDataNotificationPages.get(position).getImageUrl()).into(holder.userImage);
+
 
     }
 
