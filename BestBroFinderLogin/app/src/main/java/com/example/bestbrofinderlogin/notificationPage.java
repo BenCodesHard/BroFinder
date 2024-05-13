@@ -22,6 +22,8 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.auth.User;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -29,6 +31,8 @@ import java.util.List;
 
 public class notificationPage extends AppCompatActivity {
     private UserInformation thisUser;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,7 +74,8 @@ public class notificationPage extends AppCompatActivity {
                             UserInformation matchUser = documentSnapshot.toObject(UserInformation.class);
                             // matchDisplay is where each matched users information is stored
                             // MyViewHolder is what is actually displayed on the page and it is displayed for each user in this array
-                            userDataNotificationPage matchDisplay = new userDataNotificationPage(matchUser.getPhoneNumber(), matchUser.getFirstName());
+                            userDataNotificationPage matchDisplay = new userDataNotificationPage(matchUser.getPhoneNumber(), matchUser.getFirstName(), matchUser.getImageRef());
+
 
                             userDisplay.add(matchDisplay);
                             recyclerView.setLayoutManager(new LinearLayoutManager(notificationPage.this)); // Pass context

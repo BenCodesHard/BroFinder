@@ -41,6 +41,7 @@ import com.google.firebase.storage.FileDownloadTask;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
+import com.squareup.picasso.Picasso;
 
 import java.io.File;
 import java.io.IOException;
@@ -84,6 +85,7 @@ public class Profile extends AppCompatActivity {
         //Image layout that has to be here for text to be displayed in boxes
         binding = ActivityProfileBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
 
 
         // Initializing all objects
@@ -137,6 +139,7 @@ public class Profile extends AppCompatActivity {
             documentation to figure that out
          */
         DocumentReference docRef = db.collection("userProfileInformation").document(user.getUid());
+
         docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
             @Override
             public void onSuccess(DocumentSnapshot documentSnapshot) {

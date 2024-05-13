@@ -1,12 +1,16 @@
 package com.example.bestbrofinderlogin;
 
 public class userDataNotificationPage {
+
     String phoneNumber;
     String firstName;
+    String imageUrl;
 
-    public userDataNotificationPage(String phoneNumber, String firstName) {
+    public userDataNotificationPage(String phoneNumber, String firstName, String imageUrl) {
         this.phoneNumber = phoneNumber;
         this.firstName = firstName;
+        this.imageUrl = imageUrl;
+
     }
 
     @Override
@@ -32,4 +36,8 @@ public class userDataNotificationPage {
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
+
+    public String getImageUrl() {return imageUrl;}
+
+    public void setImageUrl(String imageUrl) {this.imageUrl = imageUrl;}
 }
