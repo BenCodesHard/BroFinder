@@ -6,8 +6,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <ImageView
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
         android:id="@+id/imageview"
         android:layout_marginRight="10dp"
         android:layout_centerVertical="true"
@@ -20,7 +20,7 @@
         android:id="@+id/firstName"
         android:layout_toEndOf="@id/imageview"
         android:textColor="@color/white"
-        android:textSize="20dp"
+        android:textSize="40sp"
         tools:text="Name"/>
 
     <TextView
@@ -30,6 +30,7 @@
         android:layout_toEndOf="@id/imageview"
         android:layout_below="@id/firstName"
         android:textColor="@color/white"
+        android:textSize="40sp"
         tools:text="email@email.com"/>
 
     <LinearLayout
