@@ -1,4 +1,39 @@
-Build the project in android studio
-Use a newer phone so that there arent issues
-Pixel 8 pro with api 33 works if the phone you tried using isnt successful
-When registering acount the email must have an actual email tag and the password must be at least 8 letters
+# 🏋️‍♂️ BroFinder
+
+**BroFinder** is an Android app inspired by Tinder — but instead of finding dates, users can find gym partners nearby to work out with.
+
+---
+
+## 💡 Overview
+BroFinder lets users swipe through profiles of other gym-goers. When two users both swipe right on each other, they’re matched and can connect to plan workouts together. It’s a fun and practical way to meet workout partners and stay motivated.
+
+---
+
+## ⚙️ Features
+- Swipe-based interface for finding gym partners  
+- Secure user authentication and profile creation  
+- Real-time matching system for mutual "swipes"  
+- Firebase backend for data and image storage  
+- User-friendly interface built in Android Studio  
+
+---
+
+## 🧠 Tech Stack
+- **Frontend:** Android Studio (Kotlin, XML layouts)  
+- **Backend:** Firebase (Authentication, Firestore, Storage)  
+- **Languages:** Kotlin, JavaScript  
+
+---
+
+## 🚀 Getting Started (database is inactive, so the app is not functional)
+
+1. **Clone this repository**  
+   ```bash
+   git clone https://github.com/yourusername/BroFinder.git
+2. Open in Android Studio
+
+3. Run on a newer device (API 33 or higher)
+
+4. Tested successfully on Pixel 8 Pro (API 33)
+
+5. Register an account with a valid email and a password of at least 8 characters
